@@ -128,4 +128,3 @@ See `apps/api/.env.example` for all required environment variables.
 ## License
 
 MIT
-A clean, minimal personal expense tracker to log, categorize, and visualize daily spending. Built with HTML, CSS, and JavaScript.

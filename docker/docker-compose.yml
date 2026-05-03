@@ -30,8 +30,8 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/expense_tracker
-      JWT_SECRET: change-this-in-production-use-long-random-string
-      JWT_REFRESH_SECRET: change-this-in-production-use-another-random-string
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
       PORT: 3001
       NODE_ENV: production
       APP_URL: http://localhost:5173

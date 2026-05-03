@@ -29,7 +29,7 @@ export function formatMonthYear(date: string | Date): string {
 
 export function calculatePercentageChange(current: number, previous: number): number {
   if (previous === 0) return current > 0 ? 100 : 0;
-  return Math.round(((current - previous) / Math.abs(previous)) * 10000) / 100;
+  return Math.round(((current - previous) / previous) * 10000) / 100;
 }
 
 export function truncate(str: string, maxLength = 40): string {
