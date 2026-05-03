@@ -1,0 +1,36 @@
+FROM node:20-alpine AS base
+RUN npm install -g pnpm@9.0.0
+WORKDIR /app
+
+# Install dependencies
+FROM base AS deps
+COPY package.json pnpm-workspace.yaml ./
+COPY apps/api/package.json ./apps/api/
+COPY packages/types/package.json ./packages/types/
+COPY packages/schemas/package.json ./packages/schemas/
+COPY packages/utils/package.json ./packages/utils/
+RUN pnpm install --frozen-lockfile
+
+# Build
+FROM deps AS builder
+COPY apps/api ./apps/api
+COPY packages ./packages
+RUN pnpm --filter @expense-tracker/api build
+
+# Production
+FROM node:20-alpine AS runner
+RUN npm install -g pnpm@9.0.0
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml ./
+COPY apps/api/package.json ./apps/api/
+COPY packages/types/package.json ./packages/types/
+COPY packages/schemas/package.json ./packages/schemas/
+COPY packages/utils/package.json ./packages/utils/
+RUN pnpm install --prod --frozen-lockfile
+
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY packages ./packages
+
+EXPOSE 3001
+CMD ["node", "apps/api/dist/index.js"]
