@@ -30,8 +30,9 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/expense_tracker
-      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
+      # Generate secure values with: openssl rand -base64 32
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required - run: openssl rand -base64 32}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required - run: openssl rand -base64 32}
       PORT: 3001
       NODE_ENV: production
       APP_URL: http://localhost:5173

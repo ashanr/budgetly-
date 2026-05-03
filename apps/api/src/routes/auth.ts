@@ -48,9 +48,9 @@ export default async function authRoutes(fastify: FastifyInstance) {
       timezone: timezone ?? 'UTC',
     }).returning();
 
-    // Seed default categories
+    // Seed default categories for the new user
     await db.insert(categories).values(
-      DEFAULT_CATEGORIES.map((c) => ({ ...c, isDefault: true })),
+      DEFAULT_CATEGORIES.map((c) => ({ ...c, userId: user.id, isDefault: true })),
     );
 
     const accessToken = fastify.jwt.sign({ sub: user.id, email: user.email });
