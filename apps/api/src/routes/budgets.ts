@@ -50,8 +50,8 @@ export default async function budgetsRoutes(fastify: FastifyInstance) {
 
         const spent = Number(spentResult.total);
         const budgetAmount = Number(budget.amount);
-        const remaining = Math.max(budgetAmount - spent, 0);
-        const percentage = budgetAmount > 0 ? Math.min((spent / budgetAmount) * 100, 100) : 0;
+        const remaining = budgetAmount - spent;
+        const percentage = budgetAmount > 0 ? (spent / budgetAmount) * 100 : 0;
 
         return { ...budget, spent, remaining, percentage: Math.round(percentage) };
       }),
